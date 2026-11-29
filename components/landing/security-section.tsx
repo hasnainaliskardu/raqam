@@ -1,113 +1,31 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import { Shield, Lock, Eye, FileCheck } from "lucide-react";
+import { BadgeCheck, CircleHelp, FileText, ShieldCheck } from "lucide-react";
 
-const securityFeatures = [
-  {
-    icon: Shield,
-    title: "SOC 2 Type II",
-    description: "Independently audited security controls with continuous monitoring.",
-  },
-  {
-    icon: Lock,
-    title: "End-to-end encryption",
-    description: "AES-256 encryption for data at rest and TLS 1.3 in transit.",
-  },
-  {
-    icon: Eye,
-    title: "Zero-trust architecture",
-    description: "Every request is authenticated and authorized. No exceptions.",
-  },
-  {
-    icon: FileCheck,
-    title: "GDPR & HIPAA",
-    description: "Full compliance with data protection and healthcare regulations.",
-  },
+const principles = [
+  { icon: FileText, title: "Clear fees before checkout", description: "Understand the costs that apply to a sale before you publish your product." },
+  { icon: CircleHelp, title: "Know what is supported", description: "Payment and payout availability can differ by country and provider. We will make supported routes clear." },
+  { icon: BadgeCheck, title: "No surprise promises", description: "We will share partner details, settlement expectations, and eligibility as coverage is confirmed." },
+  { icon: ShieldCheck, title: "Your products stay yours", description: "Build your own digital catalog and share your storefront with your audience." },
 ];
 
-const certifications = ["SOC 2", "ISO 27001", "HIPAA", "GDPR", "CCPA"];
-
 export function SecuritySection() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="security" ref={sectionRef} className="relative py-24 lg:py-32 bg-foreground/[0.02] overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
-          {/* Left: Content */}
-          <div
-            className={`transition-all duration-700 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-          >
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-              <span className="w-8 h-px bg-foreground/30" />
-              Security
-            </span>
-            <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Trust is
-              <br />
-              non-negotiable.
-            </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Enterprise-grade security isn&apos;t optional. It&apos;s built into every layer 
-              of our platform, from infrastructure to application.
-            </p>
-
-            {/* Certifications */}
-            <div className="flex flex-wrap gap-3">
-              {certifications.map((cert, index) => (
-                <span
-                  key={cert}
-                  className={`px-4 py-2 border border-foreground/10 text-sm font-mono transition-all duration-500 ${
-                    isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                  }`}
-                  style={{ transitionDelay: `${index * 50 + 200}ms` }}
-                >
-                  {cert}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Right: Features */}
-          <div className="grid gap-6">
-            {securityFeatures.map((feature, index) => (
-              <div
-                key={feature.title}
-                className={`p-6 border border-foreground/10 hover:border-foreground/20 transition-all duration-500 group ${
-                  isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
-                }`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="flex items-start gap-4">
-                  <div className="shrink-0 w-10 h-10 flex items-center justify-center border border-foreground/10 group-hover:bg-foreground group-hover:text-background transition-colors duration-300">
-                    <feature.icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-medium mb-1 group-hover:translate-x-1 transition-transform duration-300">
-                      {feature.title}
-                    </h3>
-                    <p className="text-muted-foreground">{feature.description}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+    <section id="faq" className="relative overflow-hidden bg-card/60 py-24 lg:py-32" aria-labelledby="clarity-heading">
+      <div className="mx-auto grid max-w-[1400px] gap-14 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:px-12">
+        <div>
+          <span className="mb-6 inline-flex items-center gap-3 font-mono text-sm text-muted-foreground"><span className="h-px w-8 bg-primary" />The details matter</span>
+          <h2 id="clarity-heading" className="mb-6 font-display text-4xl tracking-tight sm:text-5xl lg:text-6xl">Clarity before<br />you commit.</h2>
+          <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">Payments cross borders, and the fine print matters. We want creators to understand their options, costs, and payout timelines before they start selling.</p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {principles.map(({ icon: Icon, title, description }) => (
+            <article key={title} className="rounded-xl border border-border bg-background/70 p-6">
+              <Icon className="mb-6 h-5 w-5 text-primary" aria-hidden="true" />
+              <h3 className="mb-2 font-medium">{title}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
