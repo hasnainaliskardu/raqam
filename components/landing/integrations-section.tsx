@@ -26,7 +26,7 @@ export function IntegrationsSection() {
   }, []);
 
   return (
-    <section id="payments" ref={sectionRef} className="relative overflow-hidden py-24 lg:py-32">
+    <section id="payment-examples" ref={sectionRef} className="relative overflow-hidden py-24 lg:py-32">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <div className={`mx-auto mb-14 max-w-3xl text-center transition-all duration-700 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
           <span className="mb-6 inline-flex items-center gap-3 text-sm font-mono text-muted-foreground"><span className="h-px w-8 bg-primary" />Payment, closer to home<span className="h-px w-8 bg-primary" /></span>

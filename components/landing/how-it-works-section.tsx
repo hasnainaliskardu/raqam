@@ -6,37 +6,20 @@ const steps = [
   {
     number: "I",
     title: "Create your storefront",
-    description: "Add your digital product, set a price, and make a page you can share with the world.",
-    code: `import { optimus } from '@optimus/core'
-
-optimus.connect({
-  source: 'your-database',
-  sync: true
-})`,
+    description: "Add your products, customize your storefront, and prepare to sell.",
+    code: `Storefront setup\n\nProducts added          04\nStorefront status       Draft\nAffiliate program       Optional\n\nReady when you are.`,
   },
   {
     number: "II",
     title: "Customers pay their way",
-    description: "Give buyers local and international checkout choices supported in their country.",
-    code: `optimus.workflow('process', {
-  trigger: 'event',
-  actions: [
-    'validate',
-    'transform', 
-    'deliver'
-  ]
-})`,
+    description: "Offer familiar payment experiences based on country and confirmed partner availability.",
+    code: `Checkout preferences\n\nCustomer region       Selected\nPayment options       Vary by market\nProvider status       Confirmed only\n\nAvailability is country-specific.`,
   },
   {
     number: "III",
-    title: "Receive your earnings",
-    description: "Track sales and withdraw through payout methods supported for your location.",
-    code: `optimus.deploy({
-  target: 'production',
-  regions: 'auto'
-})
-
-// Deployed to 12 regions`,
+    title: "Track your earnings",
+    description: "Monitor transactions, revenue, commissions, and eligible payout options from one dashboard.",
+    code: `Business overview\n\nSales & revenue        Tracked\nAffiliate commissions  Visible\nPayout options         Eligibility-based\n\nClear activity, in one place.`,
   },
 ];
 
@@ -86,8 +69,8 @@ export function HowItWorksSection() {
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
         <div className="mb-16 lg:mb-24">
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-background/50 mb-6">
-            <span className="w-8 h-px bg-background/30" />
+          <span className="inline-flex items-center gap-3 text-sm font-mono text-foreground/50 mb-6">
+            <span className="w-8 h-px bg-foreground/30" />
             Process
           </span>
           <h2
@@ -110,23 +93,23 @@ export function HowItWorksSection() {
                 key={step.number}
                 type="button"
                 onClick={() => setActiveStep(index)}
-                className={`w-full text-left py-8 border-b border-background/10 transition-all duration-500 group ${
+                className={`w-full text-left py-8 border-b border-foreground/10 transition-all duration-500 group ${
                   activeStep === index ? "opacity-100" : "opacity-40 hover:opacity-70"
                 }`}
               >
                 <div className="flex items-start gap-6">
-                  <span className="font-display text-3xl text-background/30">{step.number}</span>
+                  <span className="font-display text-3xl text-foreground/30">{step.number}</span>
                   <div className="flex-1">
                     <h3 className="text-2xl lg:text-3xl font-display mb-3 group-hover:translate-x-2 transition-transform duration-300">
                       {step.title}
                     </h3>
-                    <p className="text-background/60 leading-relaxed">
+                    <p className="text-foreground/60 leading-relaxed">
                       {step.description}
                     </p>
                     
                     {/* Progress indicator */}
                     {activeStep === index && (
-                      <div className="mt-4 h-px bg-background/20 overflow-hidden">
+                      <div className="mt-4 h-px bg-foreground/20 overflow-hidden">
                         <div 
                           className="h-full bg-background w-0"
                           style={{
@@ -143,20 +126,20 @@ export function HowItWorksSection() {
 
           {/* Code display */}
           <div className="lg:sticky lg:top-32 self-start">
-            <div className="border border-background/10 overflow-hidden">
+            <div className="border border-foreground/10 overflow-hidden">
               {/* Window header */}
-              <div className="px-6 py-4 border-b border-background/10 flex items-center justify-between">
+              <div className="px-6 py-4 border-b border-foreground/10 flex items-center justify-between">
                 <div className="flex gap-2">
-                  <div className="w-3 h-3 rounded-full bg-background/20" />
-                  <div className="w-3 h-3 rounded-full bg-background/20" />
-                  <div className="w-3 h-3 rounded-full bg-background/20" />
+                  <div className="w-3 h-3 rounded-full bg-foreground/20" />
+                  <div className="w-3 h-3 rounded-full bg-foreground/20" />
+                  <div className="w-3 h-3 rounded-full bg-foreground/20" />
                 </div>
-                <span className="text-xs font-mono text-background/40">workflow.ts</span>
+                <span className="text-xs font-mono text-foreground/40">workflow.ts</span>
               </div>
 
               {/* Code content */}
               <div className="p-8 font-mono text-sm min-h-[280px]">
-                <pre className="text-background/70">
+                <pre className="text-foreground/70">
                   {steps[activeStep].code.split('\n').map((line, lineIndex) => (
                     <div 
                       key={`${activeStep}-${lineIndex}`} 
@@ -165,7 +148,7 @@ export function HowItWorksSection() {
                         animationDelay: `${lineIndex * 80}ms`,
                       }}
                     >
-                      <span className="text-background/20 select-none w-8 inline-block">{lineIndex + 1}</span>
+                      <span className="text-foreground/20 select-none w-8 inline-block">{lineIndex + 1}</span>
                       <span className="inline-flex">
                         {line.split('').map((char, charIndex) => (
                           <span
@@ -185,9 +168,9 @@ export function HowItWorksSection() {
               </div>
 
               {/* Status */}
-              <div className="px-6 py-4 border-t border-background/10 flex items-center gap-3">
+              <div className="px-6 py-4 border-t border-foreground/10 flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                <span className="text-xs font-mono text-background/40">Ready</span>
+                <span className="text-xs font-mono text-foreground/40">Ready</span>
               </div>
             </div>
           </div>
