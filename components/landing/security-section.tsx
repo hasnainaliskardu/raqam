@@ -11,7 +11,7 @@ const principles = [
 
 export function SecuritySection() {
   return (
-    <section id="faq" className="relative overflow-hidden bg-card/60 py-24 lg:py-32" aria-labelledby="clarity-heading">
+    <section id="coverage" className="relative overflow-hidden bg-card/60 py-24 lg:py-32" aria-labelledby="clarity-heading">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:px-12">
         <div>
           <span className="mb-6 inline-flex items-center gap-3 font-mono text-sm text-muted-foreground"><span className="h-px w-8 bg-primary" />The details matter</span>

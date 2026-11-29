@@ -12,8 +12,8 @@ export function CtaSection() {
             <h2 className="mb-6 font-display text-4xl tracking-tight sm:text-5xl lg:text-6xl">Make your next<br />sale feel closer.</h2>
             <p className="mb-9 max-w-xl text-lg leading-relaxed text-muted-foreground">Explore how a creator storefront can connect digital products, familiar checkout choices, and local payouts.</p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button size="lg" className="group h-14 rounded-full bg-primary px-8 text-base text-primary-foreground hover:bg-primary/90" asChild><a href="#how-it-works">See how it works<ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></a></Button>
-              <Button size="lg" variant="outline" className="h-14 rounded-full border-foreground/20 px-8 text-base" asChild><a href="#payments">Explore payment options</a></Button>
+              <Button size="lg" className="group h-14 rounded-full bg-primary px-8 text-base text-primary-foreground hover:bg-primary/90" asChild><a href="/early-access">Get early access<ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></a></Button>
+              <Button size="lg" variant="outline" className="h-14 rounded-full border-foreground/20 px-8 text-base" asChild><a href="/payment-methods">Explore payment options</a></Button>
             </div>
           </div>
         </div>

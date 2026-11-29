@@ -3,11 +3,14 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const navLinks = [
-  { name: "How it works", href: "#how-it-works" },
-  { name: "Payment methods", href: "#payments" },
-  { name: "FAQ", href: "#faq" },
+  { name: "How it works", href: "/how-it-works" },
+  { name: "For creators", href: "/for-creators" },
+  { name: "For affiliates", href: "/for-affiliates" },
+  { name: "Payment methods", href: "/payment-methods" },
+  { name: "FAQ", href: "/faq" },
 ];
 
 export function Navigation() {
@@ -43,7 +46,7 @@ export function Navigation() {
           }`}
         >
           {/* Logo */}
-          <a href="#top" className="flex items-center gap-2 group" aria-label="Raqam home">
+          <a href="/" className="flex items-center gap-2 group" aria-label="Raqam home">
             <span className={`font-display tracking-tight transition-all duration-500 ${isScrolled ? "text-xl" : "text-2xl"}`}>Raqam</span>
             <span className="ml-1 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
           </a>
@@ -63,13 +66,16 @@ export function Navigation() {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3">
+            <ThemeToggle />
             <Button size="sm" className={`bg-foreground hover:bg-foreground/90 text-background rounded-full transition-all duration-500 ${isScrolled ? "px-4 h-8 text-xs" : "px-6"}`} asChild>
-              <a href="#get-started">Get early access</a>
+              <a href="/early-access">Get early access</a>
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
+            {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="lg:hidden p-2"
@@ -83,6 +89,7 @@ export function Navigation() {
               <Menu className="w-6 h-6" />
             )}
           </button>
+          </div>
         </div>
 
       </nav>
@@ -90,6 +97,8 @@ export function Navigation() {
       {/* Mobile Menu - Full Screen Overlay */}
       <div
         id="mobile-navigation"
+        aria-hidden={!isMobileMenuOpen}
+        inert={!isMobileMenuOpen}
         className={`lg:hidden fixed inset-0 bg-background z-40 transition-all duration-500 ${ 
           isMobileMenuOpen 
             ? "opacity-100 pointer-events-auto" 
@@ -126,10 +135,10 @@ export function Navigation() {
           style={{ transitionDelay: isMobileMenuOpen ? "300ms" : "0ms" }}
           >
             <Button variant="outline" className="flex-1 rounded-full h-14 text-base" asChild>
-              <a href="#how-it-works" onClick={() => setIsMobileMenuOpen(false)}>How it works</a>
+              <a href="/how-it-works" onClick={() => setIsMobileMenuOpen(false)}>How it works</a>
             </Button>
             <Button className="flex-1 bg-foreground text-background rounded-full h-14 text-base" asChild>
-              <a href="#get-started" onClick={() => setIsMobileMenuOpen(false)}>Explore Raqam</a>
+              <a href="/early-access" onClick={() => setIsMobileMenuOpen(false)}>Get early access</a>
             </Button>
           </div>
         </div>
