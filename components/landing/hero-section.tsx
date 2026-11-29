@@ -25,14 +25,14 @@ export function HeroSection() {
         {[...Array(8)].map((_, i) => <div key={`h-${i}`} className="absolute left-0 right-0 h-px bg-foreground/10" style={{ top: `${12.5 * (i + 1)}%` }} />)}
         {[...Array(12)].map((_, i) => <div key={`v-${i}`} className="absolute bottom-0 top-0 w-px bg-foreground/10" style={{ left: `${8.33 * (i + 1)}%` }} />)}
       </div>
-      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 py-20 lg:px-12 lg:py-28">
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-5 py-20 sm:px-6 lg:px-12 lg:py-28">
         <div className={`mb-8 transition-all duration-700 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}>
           <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground"><span className="h-px w-8 bg-primary" />A simpler way to sell online, from anywhere</span>
         </div>
         <div className="mb-10">
-          <h1 className={`font-display text-[clamp(3.2rem,11vw,9rem)] leading-[0.9] tracking-tight transition-all duration-1000 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
+          <h1 style={{ fontSize: "clamp(3rem, 12vw, 9rem)" }} className={`max-w-full font-display leading-[0.9] tracking-tight text-balance transition-all duration-1000 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
             <span className="block">Your business.</span>
-            <span className="block">Your way to <span key={wordIndex} className="relative inline-flex text-primary">{words[wordIndex].split("").map((char, i) => <span key={`${wordIndex}-${i}`} className="inline-block animate-char-in" style={{ animationDelay: `${i * 45}ms` }}>{char === " " ? "\u00a0" : char}</span>)}<span className="absolute -bottom-2 left-0 right-0 h-2 bg-primary/20" /></span></span>
+            <span className="block">Your way to <span key={wordIndex} className="relative inline-block text-primary">{words[wordIndex].split("").map((char, i) => <span key={`${wordIndex}-${i}`} className="inline-block animate-char-in" style={{ animationDelay: `${i * 45}ms` }}>{char === " " ? "\u00a0" : char}</span>)}<span className="absolute -bottom-2 left-0 right-0 h-2 bg-primary/20" /></span></span>
           </h1>
         </div>
         <div className="grid items-end gap-10 lg:grid-cols-2 lg:gap-24">
