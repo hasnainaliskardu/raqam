@@ -1,20 +1,16 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const integrations = [
-  { name: "GitHub", category: "Version Control" },
-  { name: "Slack", category: "Communication" },
-  { name: "Stripe", category: "Payments" },
-  { name: "PostgreSQL", category: "Database" },
-  { name: "Redis", category: "Cache" },
-  { name: "AWS", category: "Cloud" },
-  { name: "MongoDB", category: "Database" },
-  { name: "Vercel", category: "Hosting" },
-  { name: "Figma", category: "Design" },
-  { name: "Linear", category: "Project Management" },
-  { name: "Notion", category: "Documentation" },
-  { name: "OpenAI", category: "AI/ML" },
+const methods = [
+  { name: "UPI", region: "India", detail: "Instant bank payments" },
+  { name: "Paytm", region: "India", detail: "Wallet & payments" },
+  { name: "Easypaisa", region: "Pakistan", detail: "Mobile wallet" },
+  { name: "JazzCash", region: "Pakistan", detail: "Mobile wallet" },
+  { name: "Bank transfer", region: "Local", detail: "Direct to your account" },
+  { name: "Cards", region: "Global", detail: "For customers worldwide" },
+  { name: "Mobile money", region: "Africa", detail: "Local payment options" },
+  { name: "Digital wallets", region: "Global", detail: "Familiar checkout choices" },
 ];
 
 export function IntegrationsSection() {
@@ -22,83 +18,30 @@ export function IntegrationsSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.1 }
-    );
-
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setIsVisible(true);
+    }, { threshold: 0.1 });
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section id="integrations" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header */}
-        <div
-          className={`text-center max-w-3xl mx-auto mb-16 lg:mb-24 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-            <span className="w-8 h-px bg-foreground/30" />
-            Integrations
-            <span className="w-8 h-px bg-foreground/30" />
-          </span>
-          <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-6">
-            Works with everything
-            <br />
-            you already use.
-          </h2>
-          <p className="text-xl text-muted-foreground">
-            200+ pre-built integrations. Connect your entire stack in minutes.
-          </p>
+    <section id="payments" ref={sectionRef} className="relative overflow-hidden py-24 lg:py-32">
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
+        <div className={`mx-auto mb-14 max-w-3xl text-center transition-all duration-700 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
+          <span className="mb-6 inline-flex items-center gap-3 text-sm font-mono text-muted-foreground"><span className="h-px w-8 bg-primary" />Payment, closer to home<span className="h-px w-8 bg-primary" /></span>
+          <h2 className="mb-6 font-display text-4xl tracking-tight sm:text-5xl lg:text-6xl">Let customers pay<br />the way they know.</h2>
+          <p className="text-lg leading-relaxed text-muted-foreground">A checkout experience built around familiar local payment choices, so borders don&apos;t have to be a barrier to buying.</p>
         </div>
-
-      </div>
-      
-      {/* Full-width marquees outside container */}
-      <div className="w-full mb-6">
-        <div className="flex gap-6 marquee">
-          {[...Array(2)].map((_, setIndex) => (
-            <div key={setIndex} className="flex gap-6 shrink-0">
-              {integrations.map((integration) => (
-                <div
-                  key={`${integration.name}-${setIndex}`}
-                  className="shrink-0 px-8 py-6 border border-foreground/10 hover:border-foreground/30 hover:bg-foreground/[0.02] transition-all duration-300 group"
-                >
-                  <div className="text-lg font-medium group-hover:translate-x-1 transition-transform">
-                    {integration.name}
-                  </div>
-                  <div className="text-sm text-muted-foreground">{integration.category}</div>
-                </div>
-              ))}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {methods.map((method, index) => (
+            <div key={method.name} className="group rounded-xl border border-foreground/10 bg-card/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-card" style={{ transitionDelay: `${index * 45}ms` }}>
+              <div className="mb-8 flex items-start justify-between gap-3"><span className="rounded-md border border-primary/20 bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary">{method.name}</span><span className="text-xs font-mono text-muted-foreground">{method.region}</span></div>
+              <p className="font-medium">{method.detail}</p>
             </div>
           ))}
         </div>
-      </div>
-      
-      {/* Reverse marquee */}
-      <div className="w-full">
-        <div className="flex gap-6 marquee-reverse">
-          {[...Array(2)].map((_, setIndex) => (
-            <div key={setIndex} className="flex gap-6 shrink-0">
-              {[...integrations].reverse().map((integration) => (
-                <div
-                  key={`${integration.name}-reverse-${setIndex}`}
-                  className="shrink-0 px-8 py-6 border border-foreground/10 hover:border-foreground/30 hover:bg-foreground/[0.02] transition-all duration-300 group"
-                >
-                  <div className="text-lg font-medium group-hover:translate-x-1 transition-transform">
-                    {integration.name}
-                  </div>
-                  <div className="text-sm text-muted-foreground">{integration.category}</div>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">Illustrative payment categories only. Specific methods, countries, settlement currencies, and payout availability will depend on local partners and regulatory requirements. Not all methods are currently available through this landing page.</p>
       </div>
     </section>
   );

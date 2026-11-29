@@ -2,171 +2,59 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download, Globe2, Wallet } from "lucide-react";
 import { AnimatedSphere } from "./animated-sphere";
 
-const words = ["create", "build", "scale", "ship"];
+const words = ["sell", "earn", "grow", "get paid"];
 
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
   const [wordIndex, setWordIndex] = useState(0);
 
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
+  useEffect(() => setIsVisible(true), []);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % words.length);
-    }, 2500);
+    const interval = setInterval(() => setWordIndex((prev) => (prev + 1) % words.length), 2400);
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden">
-      {/* Animated sphere background */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] lg:w-[800px] lg:h-[800px] opacity-40 pointer-events-none">
+    <section className="relative flex min-h-screen flex-col justify-center overflow-hidden pt-16">
+      <div className="pointer-events-none absolute right-[-12rem] top-1/2 h-[540px] w-[540px] -translate-y-1/2 opacity-30 lg:right-[-2rem] lg:h-[760px] lg:w-[760px]" aria-hidden="true">
         <AnimatedSphere />
       </div>
-      
-      {/* Subtle grid lines */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-30">
-        {[...Array(8)].map((_, i) => (
-          <div
-            key={`h-${i}`}
-            className="absolute h-px bg-foreground/10"
-            style={{
-              top: `${12.5 * (i + 1)}%`,
-              left: 0,
-              right: 0,
-            }}
-          />
-        ))}
-        {[...Array(12)].map((_, i) => (
-          <div
-            key={`v-${i}`}
-            className="absolute w-px bg-foreground/10"
-            style={{
-              left: `${8.33 * (i + 1)}%`,
-              top: 0,
-              bottom: 0,
-            }}
-          />
-        ))}
+      <div className="pointer-events-none absolute inset-0 opacity-25" aria-hidden="true">
+        {[...Array(8)].map((_, i) => <div key={`h-${i}`} className="absolute left-0 right-0 h-px bg-foreground/10" style={{ top: `${12.5 * (i + 1)}%` }} />)}
+        {[...Array(12)].map((_, i) => <div key={`v-${i}`} className="absolute bottom-0 top-0 w-px bg-foreground/10" style={{ left: `${8.33 * (i + 1)}%` }} />)}
       </div>
-      
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
-        {/* Eyebrow */}
-        <div 
-          className={`mb-8 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
-        >
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground">
-            <span className="w-8 h-px bg-foreground/30" />
-            The platform for modern teams
-          </span>
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 py-20 lg:px-12 lg:py-28">
+        <div className={`mb-8 transition-all duration-700 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}>
+          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground"><span className="h-px w-8 bg-primary" />A simpler way to sell online, from anywhere</span>
         </div>
-        
-        {/* Main headline */}
-        <div className="mb-12">
-          <h1 
-            className={`text-[clamp(3rem,12vw,10rem)] font-display leading-[0.9] tracking-tight transition-all duration-1000 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-          >
-            <span className="block">The platform</span>
-            <span className="block">
-              to{" "}
-              <span className="relative inline-block">
-                <span 
-                  key={wordIndex}
-                  className="inline-flex"
-                >
-                  {words[wordIndex].split("").map((char, i) => (
-                    <span
-                      key={`${wordIndex}-${i}`}
-                      className="inline-block animate-char-in"
-                      style={{
-                        animationDelay: `${i * 50}ms`,
-                      }}
-                    >
-                      {char}
-                    </span>
-                  ))}
-                </span>
-                <span className="absolute -bottom-2 left-0 right-0 h-3 bg-foreground/10" />
-              </span>
-            </span>
+        <div className="mb-10">
+          <h1 className={`font-display text-[clamp(3.2rem,11vw,9rem)] leading-[0.9] tracking-tight transition-all duration-1000 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
+            <span className="block">Your work.</span>
+            <span className="block">Your way to <span key={wordIndex} className="relative inline-flex text-primary">{words[wordIndex].split("").map((char, i) => <span key={`${wordIndex}-${i}`} className="inline-block animate-char-in" style={{ animationDelay: `${i * 45}ms` }}>{char === " " ? "\u00a0" : char}</span>)}<span className="absolute -bottom-2 left-0 right-0 h-2 bg-primary/20" /></span></span>
           </h1>
         </div>
-        
-        {/* Description */}
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-end">
-          <p 
-            className={`text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-xl transition-all duration-700 delay-200 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            Your toolkit to stop configuring and start innovating. 
-            Securely build, deploy, and scale the best experiences.
+        <div className="grid items-end gap-10 lg:grid-cols-2 lg:gap-24">
+          <p className={`max-w-xl text-lg leading-relaxed text-muted-foreground transition-all delay-200 duration-700 lg:text-xl ${isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}>
+            Sell digital products to customers around the world. Give them familiar ways to pay, and get your earnings through local payout options.
           </p>
-          
-          {/* CTAs */}
-          <div 
-            className={`flex flex-col sm:flex-row items-start gap-4 transition-all duration-700 delay-300 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            <Button 
-              size="lg" 
-              className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group"
-            >
-              Start free trial
-              <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="h-14 px-8 text-base rounded-full border-foreground/20 hover:bg-foreground/5"
-            >
-              Watch demo
-            </Button>
+          <div className={`flex flex-col items-start gap-4 transition-all delay-300 duration-700 sm:flex-row ${isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}>
+            <Button size="lg" className="group h-14 rounded-full bg-primary px-8 text-base text-primary-foreground hover:bg-primary/90" asChild><a href="#get-started">Get early access<ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></a></Button>
+            <Button size="lg" variant="outline" className="h-14 rounded-full border-foreground/20 px-8 text-base hover:bg-foreground/5" asChild><a href="#payments">Explore local payments</a></Button>
           </div>
         </div>
-        
-      </div>
-      
-      {/* Stats marquee - full width outside container */}
-      <div 
-        className={`absolute bottom-24 left-0 right-0 transition-all duration-700 delay-500 ${
-          isVisible ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <div className="flex gap-16 marquee whitespace-nowrap">
-          {[...Array(2)].map((_, i) => (
-            <div key={i} className="flex gap-16">
-              {[
-                { value: "20 days", label: "saved on builds", company: "NETFLIX" },
-                { value: "98%", label: "faster deployment", company: "STRIPE" },
-                { value: "300%", label: "throughput increase", company: "LINEAR" },
-                { value: "6x", label: "faster to ship", company: "NOTION" },
-              ].map((stat) => (
-                <div key={`${stat.company}-${i}`} className="flex items-baseline gap-4">
-                  <span className="text-4xl lg:text-5xl font-display">{stat.value}</span>
-                  <span className="text-sm text-muted-foreground">
-                    {stat.label}
-                    <span className="block font-mono text-xs mt-1">{stat.company}</span>
-                  </span>
-                </div>
-              ))}
-            </div>
-          ))}
+        <div className="mt-16 grid max-w-3xl grid-cols-3 border-y border-foreground/10 py-5 sm:mt-20">
+          {[{ icon: Download, label: "Digital products" }, { icon: Globe2, label: "Global customers" }, { icon: Wallet, label: "Local payouts" }].map(({ icon: Icon, label }) => <div key={label} className="flex items-center gap-2 text-xs text-muted-foreground sm:gap-3 sm:text-sm"><Icon className="h-4 w-4 text-primary" />{label}</div>)}
         </div>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs font-mono text-muted-foreground/80 sm:text-sm" aria-label="Illustrative payment method coverage">
+          <span className="uppercase tracking-widest">Made for local commerce</span><span className="text-foreground/70">UPI</span><span className="text-foreground/70">Easypaisa</span><span className="text-foreground/70">JazzCash</span><span className="text-foreground/70">Paytm</span><span className="text-foreground/70">Bank transfer</span>
+        </div>
+        <p className="mt-3 max-w-2xl text-xs text-muted-foreground/70">Payment methods shown are examples of local options creators may want to support. Availability depends on country and payment partners.</p>
       </div>
-      
-      {/* Scroll indicator */}
-      
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background to-transparent" aria-hidden="true" />
     </section>
   );
 }

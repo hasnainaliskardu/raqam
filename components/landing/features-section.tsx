@@ -5,26 +5,26 @@ import { useEffect, useRef, useState } from "react";
 const features = [
   {
     number: "01",
-    title: "Instant Deployment",
-    description: "Push to production in seconds. Our edge network ensures your applications load instantly, anywhere in the world.",
+    title: "Sell what you make",
+    description: "Bring your ebooks, templates, courses, downloads, and other digital products together in one simple storefront.",
     visual: "deploy",
   },
   {
     number: "02",
-    title: "AI-Native Workflows",
-    description: "Build intelligent applications with built-in AI capabilities. From inference to training, everything scales automatically.",
+    title: "Payments people recognize",
+    description: "Offer familiar local payment choices alongside global options, helping customers check out with confidence.",
     visual: "ai",
   },
   {
     number: "03",
-    title: "Real-time Collaboration",
-    description: "Work together seamlessly. Live preview, instant feedback, and version control that actually makes sense.",
+    title: "Payouts that fit your life",
+    description: "See your sales and choose from supported local payout routes, designed around how creators receive money at home.",
     visual: "collab",
   },
   {
     number: "04",
-    title: "Enterprise Security",
-    description: "Bank-grade encryption, SOC 2 compliance, and granular access controls. Your data stays yours.",
+    title: "Made for first-time sellers",
+    description: "Start without needing to figure out a stack of international accounts before you can share your first product.",
     visual: "security",
   },
 ];

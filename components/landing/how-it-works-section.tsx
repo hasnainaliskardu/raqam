@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 const steps = [
   {
     number: "I",
-    title: "Connect your tools",
-    description: "Integrate with your existing stack in minutes. We support 200+ data sources out of the box.",
+    title: "Create your storefront",
+    description: "Add your digital product, set a price, and make a page you can share with the world.",
     code: `import { optimus } from '@optimus/core'
 
 optimus.connect({
@@ -16,8 +16,8 @@ optimus.connect({
   },
   {
     number: "II",
-    title: "Build your workflow",
-    description: "Design powerful automations with our visual builder or write code directly.",
+    title: "Customers pay their way",
+    description: "Give buyers local and international checkout choices supported in their country.",
     code: `optimus.workflow('process', {
   trigger: 'event',
   actions: [
@@ -29,8 +29,8 @@ optimus.connect({
   },
   {
     number: "III",
-    title: "Ship to production",
-    description: "Deploy globally with zero configuration. Your app goes live in under 30 seconds.",
+    title: "Receive your earnings",
+    description: "Track sales and withdraw through payout methods supported for your location.",
     code: `optimus.deploy({
   target: 'production',
   regions: 'auto'
@@ -68,7 +68,7 @@ export function HowItWorksSection() {
     <section
       id="how-it-works"
       ref={sectionRef}
-      className="relative py-24 lg:py-32 bg-foreground text-background overflow-hidden"
+      className="relative overflow-hidden bg-card py-24 text-foreground lg:py-32"
     >
       {/* Diagonal lines pattern */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
@@ -95,9 +95,9 @@ export function HowItWorksSection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            Three steps.
+            A clearer path.
             <br />
-            <span className="text-background/50">Infinite possibilities.</span>
+            <span className="text-muted-foreground">From first sale to payout.</span>
           </h2>
         </div>
 

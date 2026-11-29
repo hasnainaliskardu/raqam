@@ -21,8 +21,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Optimus - Platform to Create',
-  description: 'The creative platform for teams who ship. Build, deploy, and scale with unprecedented velocity.',
+  title: 'Raqam — Sell digital products. Get paid locally.',
+  description: 'A simpler way for creators in emerging markets to sell digital products globally and receive payouts through familiar local payment options.',
   generator: 'v0.app',
 }
 
